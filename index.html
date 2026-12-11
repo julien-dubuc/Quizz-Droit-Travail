@@ -27,6 +27,14 @@ body{
 main{flex:1; width:100%; max-width:720px; margin:0 auto; padding:20px 16px 12px}
 footer{text-align:center; padding:18px 16px 26px; color:var(--muted); font-size:.9rem}
 footer strong{color:var(--text)}
+.site-head{border-bottom:1px solid var(--line); background:var(--card)}
+.site-head .in{max-width:720px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.site-head .brand{font-weight:700; font-size:.95rem}
+.site-head nav{display:flex; gap:8px}
+.site-head a{display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border:1px solid var(--line); border-radius:999px; color:var(--muted); text-decoration:none; font-size:.85rem; font-weight:600; transition:color .15s, border-color .15s}
+.site-head a:hover{color:var(--accent); border-color:var(--accent)}
+.site-head svg{width:16px; height:16px; fill:currentColor; flex:none}
+@media (max-width:420px){ .site-head a span{display:none} .site-head a{padding:7px} }
 h1{font-size:1.8rem; margin:8px 0 4px}
 .sub{color:var(--muted); margin:0 0 20px}
 .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px}
@@ -105,6 +113,21 @@ h1{font-size:1.8rem; margin:8px 0 4px}
 </style>
 </head>
 <body>
+<header class="site-head">
+  <div class="in">
+    <span class="brand">Quiz Droit du travail</span>
+    <nav>
+      <a href="https://github.com/julien-dubuc" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://www.linkedin.com/in/julien-dubuc14/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+    </nav>
+  </div>
+</header>
 <main id="app"></main>
 <footer>Réalisé par <strong>Julien Dubuc</strong></footer>
 
@@ -404,6 +427,181 @@ const COURSES = [
       ["Le remboursement de certains frais de formation si le salarié quitte l'entreprise dans les conditions fixées","L'interdiction de faire concurrence","L'attribution d'un véhicule de fonction","Un objectif de chiffre d'affaires"],[0],
       "La clause d'objectifs fixe des résultats à atteindre (plusieurs conditions de validité). Les clauses usuelles favorables au salarié : avantages en nature (nourriture, véhicule, NTIC, logement)."),
   ]
+},
+{
+  id:"temps",
+  title:"Le temps de travail (séance 3)",
+  desc:"Durée légale, durées maximales, pauses, temps partiel, forfaits",
+  questions:[
+    Q("m","Quels constats ouvrent le cours sur le temps de travail ?",
+      ["Entrée plus tardive dans la vie active (allongement de la scolarité)","Départ à la retraite plus tardif","Réduction du temps de travail quotidien et hebdomadaire, accroissement des congés annuels et spéciaux","Augmentation continue de la durée effective du travail depuis les années 70"],[0,1,2],
+      "La durée effective a au contraire connu une réduction significative depuis les années 70, avant de stagner puis de diminuer à nouveau en 1998-2003. L'équilibre vie professionnelle / vie personnelle est une exigence croissante des nouvelles générations."),
+    Q("s","Depuis les années 70, comment a évolué la durée effective du travail en France ?",
+      ["Réduction significative, stagnation, puis nouvelle baisse dans les années 1998-2003","Hausse continue","Stabilité totale","Baisse uniquement après 2003"],[0],
+      "C'est le constat du cours : réduction significative, puis stagnation, puis diminution à nouveau en 1998-2003."),
+    Q("s","Quelle est la durée légale du travail effectif, pour toutes les entreprises quel que soit leur effectif ?",
+      ["35 heures hebdomadaires","39 heures hebdomadaires","40 heures hebdomadaires","32 heures hebdomadaires"],[0],
+      "Fixée à 35 heures hebdomadaires pour toutes les entreprises, quel que soit leur effectif (articles L 3121-10 et L 3122-1)."),
+    Q("s","La durée légale du travail est avant tout :",
+      ["Une durée de référence, seuil à partir duquel sont calculées les heures supplémentaires","Une durée minimale obligatoire","Une durée maximale absolue","Une durée réservée aux grandes entreprises"],[0],
+      "Il ne s'agit ni d'une durée minimale ni d'un maximum : c'est une durée de référence."),
+    Q("s","Quels articles du Code du travail fixent la durée légale à 35 heures ?",
+      ["L 3121-10 et L 3122-1","L 3121-33","L 3123-22","L 8221-6"],[0],
+      "L 3121-33 concerne la pause minimale, L 3123-22 le complément d'heures, L 8221-6 la présomption de non-salariat."),
+    Q("s","Que désigne la « durée d'équivalence » ?",
+      ["Une durée supérieure (ex. 38 heures) considérée comme équivalente à la durée légale de 35 heures","Une durée inférieure à 35 heures payée comme 35 heures","La durée moyenne sur l'année","La durée maximale quotidienne"],[0],
+      "Dans certains secteurs s'applique une durée d'équivalence : 38 heures sont décomptées comme 35 heures."),
+    Q("m","À propos des heures d'équivalence, quelles affirmations sont vraies ?",
+      ["Elles s'appliquent dans certains secteurs","Par exemple, 38 heures sont décomptées comme 35 heures","La durée équivalente (ex. 38 h) est le seuil de déclenchement des heures supplémentaires","Les heures supplémentaires se déclenchent toujours dès la 35e heure"],[0,1,2],
+      "Avec une durée d'équivalence de 38 h, les heures supplémentaires se déclenchent après la 38e heure et non la 35e. Les heures d'équivalence sont rémunérées conformément aux usages ou aux accords étendus applicables à l'entreprise."),
+    Q("s","Comment sont rémunérées les heures d'équivalence ?",
+      ["Conformément aux usages ou aux accords étendus applicables à l'entreprise","Toujours à 125 %","Elles ne sont jamais rémunérées","Selon le seul choix du salarié"],[0],
+      "Le cours précise : conformément aux usages ou aux accords étendus applicables à l'entreprise."),
+    Q("s","Comment définit-on le temps de travail effectif ?",
+      ["Toute période pendant laquelle le salarié est à la disposition de l'employeur, dans l'obligation de se conformer à ses directives sans pouvoir se consacrer librement à des occupations personnelles","Toute période passée dans les locaux de l'entreprise","Le temps entre le départ du domicile et le retour","Uniquement le temps pendant lequel le salarié produit"],[0],
+      "C'est le temps de travail effectif qui entre dans le calcul de la durée légale (articles L 3121-1 à 8 du Code du travail)."),
+    Q("m","Quels éléments caractérisent le temps de travail effectif ?",
+      ["Le salarié est à la disposition de l'employeur","Il est dans l'obligation de se conformer à ses directives","Il ne peut pas se consacrer librement à des occupations personnelles","Il peut vaquer librement à ses occupations personnelles"],[0,1,2],
+      "La possibilité de vaquer librement à des occupations personnelles caractérise au contraire le temps de pause."),
+    Q("s","Sauf disposition contraire d'une convention ou d'un accord, le temps d'habillage et de déshabillage :",
+      ["Ne constitue pas un temps de travail effectif","Est toujours un temps de travail effectif","Est un temps de pause","Est payé en heures supplémentaires"],[0],
+      "Ne constitue pas un temps de travail effectif celui consacré à l'habillage et au déshabillage."),
+    Q("s","Quel exemple d'exception le cours cite-t-il pour l'habillage et le déshabillage ?",
+      ["Une tenue de travail imposée","Un vêtement personnel","Un salarié à temps partiel","Un salarié en CDD"],[0],
+      "L'exception est notamment l'exemple d'une tenue de travail imposée."),
+    Q("s","Le temps de déplacement professionnel pour se rendre sur le lieu d'exécution du contrat de travail :",
+      ["N'est pas un temps de travail effectif","Est toujours un temps de travail effectif","Est toujours payé double","Est une pause"],[0],
+      "Le trajet pour se rendre sur le lieu d'exécution n'est pas un temps de travail effectif."),
+    Q("s","Si le temps de déplacement dépasse le temps normal de trajet entre le domicile et le lieu habituel de travail :",
+      ["Il doit faire l'objet d'une contrepartie","Il n'ouvre droit à rien","Il devient du temps de pause","Il est déduit du salaire"],[0],
+      "Le dépassement du temps normal de trajet doit faire l'objet d'une contrepartie."),
+    Q("s","La part du déplacement professionnel qui coïncide avec l'horaire de travail :",
+      ["Ne doit pas entraîner de perte de salaire","Est retirée du temps de travail","Est payée uniquement si le salarié le demande","Est assimilée à une pause"],[0],
+      "Elle ne doit pas entraîner de perte de salaire."),
+    Q("m","Sauf dérogation, quelles durées maximales de travail s'appliquent ?",
+      ["10 heures par jour","48 heures par semaine","44 heures en moyenne sur une période de 12 semaines consécutives","12 heures par jour"],[0,1,2],
+      "Au-delà de ces durées maximales, aucun travail effectif ne peut être demandé."),
+    Q("s","Quelle est la durée maximale moyenne de travail sur 12 semaines consécutives ?",
+      ["44 heures","35 heures","46 heures","48 heures"],[0],
+      "10 h par jour, 48 h par semaine et 44 h en moyenne sur 12 semaines consécutives."),
+    Q("s","Les durées maximales de travail s'imposent-elles au salarié qui cumule plusieurs emplois ?",
+      ["Oui, elles s'imposent également à lui","Non, chaque employeur applique ses propres limites","Seulement s'il est cadre","Seulement s'il est à temps partiel"],[0],
+      "Le cours le précise : elles s'imposent également au salarié qui cumule plusieurs emplois."),
+    Q("s","Quel est le repos quotidien minimum ?",
+      ["11 heures","8 heures","12 heures","24 heures"],[0],
+      "Les salariés doivent bénéficier d'un repos quotidien de 11 heures minimum."),
+    Q("s","Quel est le repos hebdomadaire minimum ?",
+      ["24 heures, auxquelles s'ajoutent les heures de repos quotidien","11 heures","48 heures consécutives, sans exception","12 heures"],[0],
+      "Repos hebdomadaire de 24 heures auquel s'ajoutent les heures de repos quotidien (soit 35 heures)."),
+    Q("s","Pour les travailleurs de moins de 18 ans, la durée du travail ne peut dépasser la durée légale sauf :",
+      ["Autorisation de l'inspecteur du travail","Accord du seul employeur","Accord des parents uniquement","Décision du conseil de prud'hommes"],[0],
+      "Sauf autorisation de l'inspecteur du travail, la durée du travail des moins de 18 ans ne peut dépasser la durée légale."),
+    Q("s","Qui accorde les dérogations relatives à la durée maximale journalière ?",
+      ["L'inspecteur du travail","Le directeur régional (Direccte) uniquement","Le conseil de prud'hommes","L'URSSAF"],[0],
+      "Pour la durée maximale hebdomadaire, la dérogation est accordée par le directeur régional (Direccte), par délégation le responsable de l'unité territoriale, par subdélégation l'inspecteur du travail. (La Direccte est aujourd'hui remplacée par la DREETS et les DDETS.)"),
+    Q("s","Pour la durée maximale hebdomadaire, quelle est la chaîne d'octroi des dérogations décrite par le cours ?",
+      ["Le directeur régional (Direccte), par délégation le responsable de l'unité territoriale, par subdélégation l'inspecteur du travail","Le conseil de prud'hommes, puis le juge","Le maire, puis le préfet","Le salarié, puis l'employeur"],[0],
+      "Les dérogations à la durée maximale journalière sont, elles, accordées par l'inspecteur du travail."),
+    Q("m","L'horaire de travail peut être :",
+      ["Collectif","Individuel","Réparti dans la semaine ou au-delà","Fixé librement par chaque salarié sans contrôle"],[0,1,2],
+      "Le cours distingue horaire collectif ou individuel, et la répartition du travail dans la semaine ou au-delà."),
+    Q("m","Quels éléments concernent la mise en place des heures supplémentaires ?",
+      ["La demande nécessaire de l'employeur","Le contingent d'heures supplémentaires","Le seuil de déclenchement (35 h ou durée d'équivalence)","La seule décision du salarié"],[0,1],
+      "La mise en place suppose la demande de l'employeur et le respect du contingent d'heures supplémentaires. Le salarié ne décide pas seul."),
+    Q("m","Quelles contreparties sont accordées au salarié pour les heures supplémentaires ?",
+      ["Le paiement des heures supplémentaires","L'octroi d'un repos compensateur","Le repos compensateur de complément","Une indemnité de licenciement"],[0,1,2],
+      "Contreparties du cours : paiement, repos compensateur, repos compensateur de complément."),
+    Q("s","Comment définit-on le temps de pause ?",
+      ["Une période pendant laquelle le salarié peut librement vaquer à ses occupations personnelles sans avoir à respecter des directives de l'employeur","Une période pendant laquelle le salarié reste à la disposition de l'employeur","Un congé payé de courte durée","Un temps de travail effectif réduit"],[0],
+      "Juridiquement, la jurisprudence l'analyse comme un arrêt de travail de courte durée sur le lieu de travail ou à proximité."),
+    Q("s","Comment la jurisprudence analyse-t-elle juridiquement le temps de pause ?",
+      ["Comme un arrêt de travail de courte durée sur le lieu de travail ou à proximité","Comme un congé","Comme un temps de travail effectif","Comme une heure supplémentaire"],[0],
+      "C'est l'analyse retenue par la jurisprudence."),
+    Q("s","Quel temps de pause minimum le Code du travail (art. L 3121-33) impose-t-il ?",
+      ["20 minutes dès que le temps de travail atteint 6 h par jour","30 minutes dès 4 h par jour","10 minutes dès 8 h par jour","1 heure dès 6 h par jour"],[0],
+      "C'est un temps de pause minimal : une convention ou un accord collectif peut prévoir des pauses plus longues, notamment pour la pause déjeuner."),
+    Q("s","Le salarié doit-il prendre une seule pause de 20 minutes ?",
+      ["Non, il peut fractionner cette durée (ex. 2 × 10 min ou 4 × 5 min)","Oui, une seule pause consécutive est obligatoire","Oui, mais au choix de l'employeur uniquement","Non, la pause est facultative"],[0],
+      "Il peut tout à fait fractionner cette durée, par exemple 10 minutes le matin et 10 minutes l'après-midi."),
+    Q("s","Quel temps de pause minimum s'applique aux mineurs ?",
+      ["30 minutes consécutives dès que le temps de travail quotidien dépasse 4 h 30","20 minutes dès 6 h","45 minutes dès 8 h","15 minutes dès 4 h"],[0],
+      "Les mineurs bénéficient d'un temps de pause minimum plus important."),
+    Q("s","L'employeur qui accorde 20 minutes de pause le midi :",
+      ["Remplit ses obligations légales en matière de temps de pause","Doit obligatoirement accorder 1 heure","Enfreint le Code du travail","Doit payer cette pause en heures supplémentaires"],[0],
+      "La pause déjeuner s'analyse comme un temps de pause."),
+    Q("s","Quelle durée minimale de pause déjeuner les conventions collectives prévoient-elles le plus souvent ?",
+      ["Entre 30 minutes et 2 heures","Entre 5 et 10 minutes","Entre 3 et 4 heures","Aucune durée n'est jamais prévue"],[0],
+      "Dans beaucoup d'entreprises, les règles sur les pauses repas sont encadrées par une convention ou un accord collectif."),
+    Q("s","La pause est-elle rémunérée ?",
+      ["En principe non, car elle n'est pas un temps de travail effectif","Toujours oui","Oui, à 125 %","Oui, mais seulement pour les cadres"],[0],
+      "Pendant la pause, le salarié ne se trouve pas sous la direction de son employeur. Des exceptions existent (convention, usage)."),
+    Q("s","Combien d'heures représente la durée légale annuelle de 35 heures × 52 semaines ?",
+      ["1 820 heures","1 607 heures","1 750 heures","2 080 heures"],[0],
+      "35 × 52 = 1 820 heures. Divisées par 12 mois, cela donne 151,7 heures par mois."),
+    Q("s","Quelle est la base mensuelle du salaire mensualisé pour 35 h hebdomadaires ?",
+      ["151,7 heures (1 820 h / 12)","140 heures","169 heures","156 heures"],[0],
+      "Le cours indique 151,7 h (151,65 h sur la diapositive du temps partiel) : base de calcul du salaire mensualisé."),
+    Q("s","Dans le cadre de l'annualisation du temps de travail, à partir de quelle durée les heures supplémentaires sont-elles calculées ?",
+      ["1 607 heures","1 820 heures","1 500 heures","2 000 heures"],[0],
+      "Annualisation du temps de travail : 1 607 heures ; les heures supplémentaires sont calculées au-delà. Avec un horaire mensualisé, elles le sont au-delà de 35 h."),
+    Q("s","Qu'est-ce qu'un contrat de travail à temps partiel ?",
+      ["Un contrat avec une durée du travail inférieure à la durée légale ou conventionnelle pratiquée dans l'entreprise","Un contrat de moins de 6 mois","Un contrat à durée déterminée","Un contrat sans écrit"],[0],
+      "Il est obligatoirement écrit et comporte certaines clauses afin de garantir les droits du salarié."),
+    Q("m","Quelles références peut-on utiliser pour apprécier le temps partiel ?",
+      ["Hebdomadaire (35 h)","Mensuelle (151,65 h)","Annuelle (1 607 h)","Journalière (10 h)"],[0,1,2],
+      "Le temps partiel s'apprécie par rapport à l'horaire légal, de branche ou de l'entreprise : hebdomadaire, mensuel ou annuel."),
+    Q("s","Sauf accord explicite et écrit du salarié, un temps partiel ne peut être inférieur à :",
+      ["24 heures","10 heures","20 heures","28 heures"],[0],
+      "Le cours indique 24 h (en pratique, 24 heures hebdomadaires dans le Code du travail)."),
+    Q("s","Un salarié à temps partiel peut-il avoir plusieurs employeurs ?",
+      ["Oui, mais la somme des durées effectuées ne doit pas dépasser les durées maximales légales","Non, jamais","Oui, sans aucune limite","Oui, mais seulement en CDD"],[0],
+      "Le cours rappelle que les durées maximales s'imposent au salarié qui cumule plusieurs emplois."),
+    Q("s","Un contrat à temps partiel peut-il être conclu en CDD ?",
+      ["Oui : il peut être à durée indéterminée ou déterminée","Non, uniquement en CDI","Non, uniquement en intérim","Oui, mais sans écrit"],[0],
+      "Dans tous les cas, il doit être écrit."),
+    Q("m","Quelles mentions doit comporter le contrat de travail à temps partiel ?",
+      ["La qualification du salarié","Les éléments de la rémunération","La durée hebdomadaire ou mensuelle de travail prévue","Le contingent annuel d'heures supplémentaires"],[0,1,2],
+      "Le cours cite : qualification, éléments de la rémunération, durée hebdomadaire ou mensuelle de travail prévue."),
+    Q("s","Que se passe-t-il en l'absence d'écrit pour un contrat à temps partiel ?",
+      ["Le contrat est présumé conclu à temps complet","Le contrat est nul","Le contrat est présumé à temps partiel 24 h","Le salarié est considéré en CDD"],[0],
+      "Le contrat doit être écrit, qu'il soit à durée déterminée ou indéterminée."),
+    Q("s","Comment met-on en place des horaires à temps partiel, dans l'ordre décrit par le cours ?",
+      ["Accord d'entreprise ; à défaut avis des représentants du personnel ; à défaut initiative de l'employeur ou demande des salariés après information de l'inspection du travail","Décision unilatérale du salarié","Accord de branche obligatoire uniquement","Autorisation du conseil de prud'hommes"],[0],
+      "Procédure en trois temps : convention ou accord d'entreprise, à défaut avis des représentants du personnel, à défaut initiative de l'employeur ou demande des salariés après information de l'IT."),
+    Q("s","Si le salarié demande à passer à temps partiel, quelle est la procédure ?",
+      ["Demande par lettre recommandée avec avis de réception (LRAR) ; réponse de l'employeur dans les 3 mois","Demande orale ; réponse sous 1 semaine","Demande par e-mail ; réponse sous 2 ans","Aucune réponse n'est requise"],[0],
+      "Mise en place à la demande du salarié : demande par LRAR, réponse de l'employeur dans les 3 mois."),
+    Q("s","Que sont les heures complémentaires du salarié à temps partiel ?",
+      ["Les heures travaillées au-delà de la durée fixée au contrat, qui doivent rester inférieures à la durée légale ou conventionnelle","Les heures travaillées au-delà de 48 h par semaine","Les heures de pause rémunérées","Les heures de formation"],[0],
+      "Elles sont différentes des heures supplémentaires."),
+    Q("s","Le recours aux heures supplémentaires pour un salarié à temps partiel est :",
+      ["Interdit","Libre","Autorisé seulement la nuit","Obligatoire au-delà de 24 h"],[0],
+      "Pour un temps partiel, on parle d'heures complémentaires, qui ne peuvent excéder un certain pourcentage de la durée contractuelle."),
+    Q("m","À propos du complément d'heures (différent des heures complémentaires) :",
+      ["Il doit être prévu par une convention ou un accord de branche étendu (art. L 3123-22)","Il est limité par un nombre maximal d'avenants par an","En principe, il n'entraîne pas de majoration de salaire, sauf si une convention ou un accord de branche étendu le prévoit","Il entraîne toujours une majoration de 25 %"],[0,1,2],
+      "Le complément d'heures passe par des avenants au contrat, dans les limites fixées par la convention ou l'accord de branche étendu."),
+    Q("s","Quelle majoration s'applique aux heures complémentaires ?",
+      ["10 % jusqu'à 10 % des heures contractuelles, 25 % au-delà","25 % jusqu'à 10 %, 10 % au-delà","50 % dans tous les cas","Aucune majoration"],[0],
+      "Soit X le pourcentage d'heures au-delà des heures contractuelles : X ≤ 10 → majoration de 10 % ; X > 10 → majoration de 25 %."),
+    Q("s","Un salarié a un horaire contractuel de 21 h et en fait 28. Combien d'heures complémentaires sont majorées à 10 % ?",
+      ["2,1 heures","7 heures","4,9 heures","0 heure"],[0],
+      "10 % de 21 h = 2,1 h, donc 21 < H ≤ 23,1 → 2,1 heures à +10 %. Le reste (23,1 < H ≤ 28, soit 4,9 h) est majoré de 25 %."),
+    Q("s","Même salarié (21 h contractuelles, 28 h faites, 10 €/h) : quelle est la rémunération des heures complémentaires ?",
+      ["84,35 € (2,1 × 11 + 4,9 × 12,5)","70 €","77 €","87,50 €"],[0],
+      "2,1 × 11 = 23,10 € et 4,9 × 12,5 = 61,25 € ; total 84,35 €."),
+    Q("m","Quels sont les trois types de conventions de forfait prévus par le Code du travail ?",
+      ["Forfait en heures sur une semaine ou un mois","Forfait annuel en heures","Forfait annuel en jours","Forfait annuel en semaines"],[0,1,2],
+      "Les deux forfaits annuels ne peuvent concerner que certains salariés disposant d'une réelle autonomie dans l'organisation de leur emploi du temps."),
+    Q("s","Quels salariés peuvent être concernés par les forfaits annuels (en heures ou en jours) ?",
+      ["Certains salariés disposant d'une réelle autonomie dans l'organisation de leur emploi du temps","Tous les salariés sans condition","Uniquement les apprentis","Uniquement les salariés à temps partiel"],[0],
+      "L'autonomie dans l'organisation de l'emploi du temps est la condition centrale."),
+    Q("s","Quelle convention de forfait ne nécessite pas la conclusion préalable d'un accord collectif ?",
+      ["Le forfait en heures sur une semaine ou un mois","Le forfait annuel en heures","Le forfait annuel en jours","Aucune"],[0],
+      "Pour les forfaits annuels (heures ou jours), la convention individuelle doit être précédée d'un accord collectif fixant le cadre, les limites et les garanties offertes aux salariés."),
+    Q("m","Quelles conditions s'appliquent à la convention individuelle de forfait ?",
+      ["Elle requiert l'accord du salarié, quel que soit le type de forfait","Elle doit être établie par écrit","Pour les forfaits annuels, elle doit être précédée d'un accord collectif","L'employeur peut l'imposer unilatéralement"],[0,1,2],
+      "L'accord du salarié est indispensable et la convention doit être écrite."),
+  ]
 }
 ];
 
@@ -442,7 +640,7 @@ function home(){
       ${cards}
       <button class="course" data-id="all">
         <div class="t">🔀 Tout mélanger</div>
-        <div class="d">Les trois cours dans un seul quiz</div>
+        <div class="d">Tous les cours dans un seul quiz</div>
         <div class="meta">${total} questions</div>
       </button>
     </div>`;
