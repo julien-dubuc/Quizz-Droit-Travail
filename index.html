@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz Droit du travail</title>
+<meta name="theme-color" content="#4a4fe0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f5f6fa; --card:#ffffff; --text:#1c2033; --muted:#6b7190; --line:#dfe2ee;
@@ -29,12 +31,22 @@ footer{text-align:center; padding:18px 16px 26px; color:var(--muted); font-size:
 footer strong{color:var(--text)}
 .site-head{border-bottom:1px solid var(--line); background:var(--card)}
 .site-head .in{max-width:720px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px}
-.site-head .brand{font-weight:700; font-size:.95rem}
+.site-head .brand{font-weight:750; font-size:1rem; display:flex; align-items:center; gap:8px}
 .site-head nav{display:flex; gap:8px}
-.site-head a{display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border:1px solid var(--line); border-radius:999px; color:var(--muted); text-decoration:none; font-size:.85rem; font-weight:600; transition:color .15s, border-color .15s}
-.site-head a:hover{color:var(--accent); border-color:var(--accent)}
-.site-head svg{width:16px; height:16px; fill:currentColor; flex:none}
-@media (max-width:420px){ .site-head a span{display:none} .site-head a{padding:7px} }
+.site-head a{display:inline-flex; align-items:center; gap:8px; height:38px; padding:0 14px 0 11px; border:1px solid var(--line); border-radius:999px; background:var(--bg); color:var(--text); text-decoration:none; font-size:.88rem; font-weight:600; transition:color .15s, border-color .15s, transform .08s}
+.site-head a:hover{color:var(--accent); border-color:var(--accent); transform:translateY(-1px)}
+.site-head svg{width:20px; height:20px; fill:currentColor; flex:none}
+@media (max-width:480px){ .site-head a span{display:none} .site-head a{width:38px; padding:0; justify-content:center} }
+.panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin:0 0 16px; display:grid; gap:10px}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.row .lab{color:var(--muted); font-size:.88rem; min-width:76px}
+.chip{font-size:.9rem}
+.prog{height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin-top:10px}
+.prog > div{height:100%; background:var(--ok)}
+.course.err{border-color:var(--ko)}
+.course.err .meta{color:var(--ko)}
+.review .it em{display:block; color:var(--muted); font-style:normal; font-size:.88rem; margin-top:3px}
+.reset{display:block; margin:18px auto 0; font-size:.82rem}
 h1{font-size:1.8rem; margin:8px 0 4px}
 .sub{color:var(--muted); margin:0 0 20px}
 .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px}
@@ -115,7 +127,7 @@ h1{font-size:1.8rem; margin:8px 0 4px}
 <body>
 <header class="site-head">
   <div class="in">
-    <span class="brand">Quiz Droit du travail</span>
+    <span class="brand"><span aria-hidden="true">⚖️</span> Quiz Droit du travail</span>
     <nav>
       <a href="https://github.com/julien-dubuc" target="_blank" rel="noopener" aria-label="GitHub">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -610,61 +622,90 @@ const $app = document.getElementById("app");
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
-  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
+const readJSON = (k, d) => { try{ return Object.assign(d, JSON.parse(store.get(k) || "{}")); }catch(e){ return d; } };
+const hash = s => { let h = 5381; for (let i=0;i<s.length;i++) h = (((h<<5)+h) + s.charCodeAt(i)) | 0; return (h>>>0).toString(36); };
+COURSES.forEach(c => c.questions.forEach(q => { q.id = hash(q.text); }));
 const LETTERS = ["A","B","C","D"];
-let mode = store.get("qdt_mode") || "all"; // "all" | "10"
+const allQ = () => COURSES.flatMap(c => c.questions);
+const ORDER = new Map(allQ().map((q,i) => [q, i]));
+
+const cfg = readJSON("qdt_cfg", {len:"all", shuffle:true, click:false, auto:false});
+const saveCfg = () => store.set("qdt_cfg", JSON.stringify(cfg));
+let hist = readJSON("qdt_hist", {});            // id de question -> 1 (juste) / 0 (ratée)
+const saveHist = () => store.set("qdt_hist", JSON.stringify(hist));
+const count = (qs, v) => qs.filter(q => hist[q.id] === v).length;
 let S = null; // état du quiz
 
 /* ---------- Accueil ---------- */
 function home(){
   S = null;
+  const all = allQ(), errs = count(all, 0), mastered = count(all, 1);
   const cards = COURSES.map(c => {
-    const best = store.get("qdt_best_"+c.id);
+    const best = store.get("qdt_best_"+c.id), n = c.questions.length, m = count(c.questions, 1);
     return `<button class="course" data-id="${c.id}">
       <div class="t">${c.title}</div>
       <div class="d">${c.desc}</div>
-      <div class="meta">${c.questions.length} questions ${best?`<span class="best">· meilleur score : ${best}%</span>`:""}</div>
+      <div class="meta">${n} questions · ${m} maîtrisée${m>1?"s":""}${best?` <span class="best">· meilleur score : ${best}%</span>`:""}</div>
+      <div class="prog"><div style="width:${m/n*100}%"></div></div>
     </button>`;
   }).join("");
-  const total = COURSES.reduce((n,c)=>n+c.questions.length,0);
+  const len = (v,l) => `<button class="chip ${cfg.len===v?"on":""}" data-len="${v}">${l}</button>`;
+  const tog = (k,l) => `<button class="chip ${cfg[k]?"on":""}" data-tog="${k}" aria-pressed="${!!cfg[k]}">${cfg[k]?"✓ ":""}${l}</button>`;
   $app.innerHTML = `
     <h1>Quiz Droit du travail</h1>
-    <p class="sub">Choisis un cours et lance le QCM. Réponse unique ou multiple, correction immédiate, explication à la demande.</p>
-    <div class="mode">
-      <span>Longueur :</span>
-      <button class="chip ${mode==="all"?"on":""}" data-mode="all">Toutes les questions</button>
-      <button class="chip ${mode==="10"?"on":""}" data-mode="10">Rapide (10)</button>
+    <p class="sub">Choisis un cours et lance le QCM : correction immédiate, explication à la demande. ${mastered} / ${all.length} questions maîtrisées.</p>
+    <div class="panel">
+      <div class="row"><span class="lab">Longueur</span>${len("all","Toutes")}${len("20","20")}${len("10","10")}</div>
+      <div class="row"><span class="lab">Options</span>${tog("shuffle","Questions mélangées")}${tog("click","Valider au clic (choix unique)")}${tog("auto","Suite auto si juste")}</div>
     </div>
     <div class="courses">
+      ${errs ? `<button class="course err" data-id="errors"><div class="t">🎯 Revoir mes erreurs</div><div class="d">Les questions ratées lors de tes derniers essais</div><div class="meta">${errs} question${errs>1?"s":""}</div></button>` : ""}
       ${cards}
       <button class="course" data-id="all">
         <div class="t">🔀 Tout mélanger</div>
         <div class="d">Tous les cours dans un seul quiz</div>
-        <div class="meta">${total} questions</div>
+        <div class="meta">${all.length} questions</div>
       </button>
-    </div>`;
+    </div>
+    <button class="back reset" id="reset">Réinitialiser ma progression</button>`;
   $app.querySelectorAll(".course").forEach(b => b.onclick = () => start(b.dataset.id));
-  $app.querySelectorAll(".chip").forEach(b => b.onclick = () => { mode = b.dataset.mode; store.set("qdt_mode", mode); home(); });
+  $app.querySelectorAll("[data-len]").forEach(b => b.onclick = () => { cfg.len = b.dataset.len; saveCfg(); home(); });
+  $app.querySelectorAll("[data-tog]").forEach(b => b.onclick = () => { cfg[b.dataset.tog] = !cfg[b.dataset.tog]; saveCfg(); home(); });
+  document.getElementById("reset").onclick = () => {
+    if (!confirm("Effacer ta progression, tes erreurs et tes meilleurs scores ?")) return;
+    hist = {}; saveHist();
+    COURSES.concat([{id:"all"}]).forEach(c => store.del("qdt_best_"+c.id));
+    home();
+  };
 }
 
 /* ---------- Quiz ---------- */
 function start(id, customList){
   let pool;
   if (customList) pool = customList;
-  else if (id === "all") pool = COURSES.flatMap(c => c.questions);
+  else if (id === "all") pool = allQ();
+  else if (id === "errors") pool = allQ().filter(q => hist[q.id] === 0);
   else pool = COURSES.find(c => c.id === id).questions;
-  let list = shuffle(pool);
-  if (!customList && mode === "10") list = list.slice(0, 10);
-  S = { id, list, i:0, sel:new Set(), done:false, showExp:false, score:0, wrong:[], order:null };
+  const limited = !customList && id !== "errors" && cfg.len !== "all";
+  let list = pool.slice();
+  if (limited) list = shuffle(list).slice(0, +cfg.len);
+  list = cfg.shuffle ? shuffle(list) : list.sort((a,b) => ORDER.get(a) - ORDER.get(b));
+  if (!list.length){ home(); return; }
+  S = { id, list, i:0, sel:new Set(), done:false, showExp:false, score:0, wrong:[], order:null,
+        uid:0, finished:false, full: !limited && !customList && id !== "errors",
+        replay: () => start(id, customList) };
   question();
 }
 
 function question(){
   const q = S.list[S.i];
-  S.order = shuffle(q.opts.map((_,k)=>k));
-  S.sel = new Set(); S.done = false; S.showExp = false;
+  S.order = shuffle(q.opts.map((_,k) => k));   // les 4 choix sont toujours mélangés
+  S.sel = new Set(); S.done = false; S.showExp = false; S.uid++;
   draw();
+  window.scrollTo(0, 0);
 }
 
 function isMulti(q){ return q.t === "m"; }
@@ -690,7 +731,7 @@ function draw(){
     const ok = S.lastOk;
     let detail = "";
     if (!ok){
-      const goods = S.order.filter(k=>q.ans.includes(k)).map(k=>LETTERS[S.order.indexOf(k)]).join(", ");
+      const goods = S.order.filter(k => q.ans.includes(k)).map(k => LETTERS[S.order.indexOf(k)]).join(", ");
       detail = `<small>${multi?"Bonnes réponses":"Bonne réponse"} : ${goods}</small>`;
     }
     feedback = `<div class="verdict ${ok?"ok":"ko"}">${ok?"✅ Bonne réponse !":"❌ Mauvaise réponse"}${detail}</div>
@@ -725,15 +766,17 @@ function draw(){
   document.getElementById("quit").onclick = () => { if (confirm("Quitter le quiz en cours ?")) home(); };
   const v = document.getElementById("val"); if (v) v.onclick = validate;
   const e = document.getElementById("exp"); if (e) e.onclick = () => { S.showExp = !S.showExp; draw(); };
-  const n = document.getElementById("next"); if (n) n.onclick = next;
+  const n = document.getElementById("next"); if (n){ n.onclick = next; if (S.done) n.scrollIntoView({block:"nearest"}); }
 }
 
 function toggle(k){
   if (S.done) return;
   const q = S.list[S.i];
-  if (isMulti(q)){ S.sel.has(k) ? S.sel.delete(k) : S.sel.add(k); }
-  else { S.sel = new Set([k]); }
-  draw();
+  if (isMulti(q)){ S.sel.has(k) ? S.sel.delete(k) : S.sel.add(k); draw(); }
+  else {
+    S.sel = new Set([k]);
+    if (cfg.click) validate(); else draw();
+  }
 }
 
 function validate(){
@@ -742,8 +785,13 @@ function validate(){
   const a = [...S.sel].sort().join(), b = q.ans.slice().sort().join();
   S.lastOk = (a === b);
   if (S.lastOk) S.score++; else S.wrong.push(q);
+  hist[q.id] = S.lastOk ? 1 : 0; saveHist();
   S.done = true;
   draw();
+  if (S.lastOk && cfg.auto){
+    const u = S.uid;
+    setTimeout(() => { if (S && S.uid === u && S.done && !S.showExp && !S.finished) next(); }, 1000);
+  }
 }
 
 function next(){
@@ -753,17 +801,16 @@ function next(){
 
 /* ---------- Fin ---------- */
 function end(){
+  S.finished = true;
   const total = S.list.length, pct = Math.round(S.score/total*100);
-  const key = "qdt_best_" + S.id;
-  const full = !(mode === "10" && S.id !== "custom") ; // meilleur score uniquement sur les quiz complets ou rapides standards
-  if (S.id !== "custom"){
-    const prev = +store.get(key) || 0;
-    if (mode === "all" && pct > prev) store.set(key, pct);
+  if (S.full){
+    const key = "qdt_best_" + S.id;
+    if (pct > (+store.get(key) || 0)) store.set(key, pct);
   }
   const msg = pct===100 ? "Parfait ! 🎉" : pct>=80 ? "Très bien 👏" : pct>=60 ? "Pas mal, continue 💪" : "À retravailler, tu vas y arriver !";
-  const review = S.wrong.length ? `<div class="review"><b>À revoir (${S.wrong.length})</b>${S.wrong.map(q=>{
-      const good = q.ans.map(k=>q.opts[k]).join(" · ");
-      return `<div class="it"><b>${q.text}</b><span>✔ ${good}</span></div>`;
+  const review = S.wrong.length ? `<div class="review"><b>À revoir (${S.wrong.length})</b>${S.wrong.map(q => {
+      const good = q.ans.map(k => q.opts[k]).join(" · ");
+      return `<div class="it"><b>${q.text}</b><span>✔ ${good}</span><em>${q.exp}</em></div>`;
     }).join("")}</div>` : "";
   $app.innerHTML = `
     <div class="card end">
@@ -777,17 +824,17 @@ function end(){
       </div>
       ${review}
     </div>`;
-  const wrong = S.wrong.slice(), id = S.id;
-  document.getElementById("again").onclick = () => start(id === "custom" ? "all" : id);
+  const wrong = S.wrong.slice(), replay = S.replay;
+  document.getElementById("again").onclick = replay;
   document.getElementById("home").onclick = home;
   const r = document.getElementById("redo");
   if (r) r.onclick = () => start("custom", wrong);
+  window.scrollTo(0, 0);
 }
 
 /* ---------- Clavier ---------- */
 document.addEventListener("keydown", ev => {
   if (!S || !S.list || !document.getElementById("quit")) return;
-  const q = S.list[S.i];
   if (ev.key >= "1" && ev.key <= "4"){
     const k = S.order[+ev.key - 1];
     if (k !== undefined) toggle(k);
